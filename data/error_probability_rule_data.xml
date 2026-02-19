@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- 1. Time of Day -->
+        <record id="rule_time_of_day" model="error.probability.rule">
+            <field name="name">Heure de la journée</field>
+            <field name="sequence">10</field>
+            <field name="active">True</field>
+            <field name="factor_type">time_of_day</field>
+            <field name="weight">0.15</field>
+            <field name="description">Détecte la fatigue liée à l'heure. 3h du matin = 100% de risque, 10h du matin = 0% (heure optimale).</field>
+        </record>
+
+        <!-- 2. Day of Week -->
+        <record id="rule_day_of_week" model="error.probability.rule">
+            <field name="name">Jour de la semaine</field>
+            <field name="sequence">20</field>
+            <field name="active">True</field>
+            <field name="factor_type">day_of_week</field>
+            <field name="weight">0.08</field>
+            <field name="description">Détecte la baisse de concentration en début/fin de semaine. Lundi: 30%, Vendredi: 20%.</field>
+        </record>
+
+        <!-- 3. User Experience -->
+        <record id="rule_user_experience" model="error.probability.rule">
+            <field name="name">Expérience utilisateur</field>
+            <field name="sequence">30</field>
+            <field name="active">True</field>
+            <field name="factor_type">user_experience</field>
+            <field name="weight">0.20</field>
+            <field name="description">Réduit le risque si l'utilisateur a de l'expérience. 0 succès = novice (100%), 50+ succès = expert (0%).</field>
+        </record>
+
+        <!-- 4. Error History -->
+        <record id="rule_error_history" model="error.probability.rule">
+            <field name="name">Historique des erreurs</field>
+            <field name="sequence">40</field>
+            <field name="active">True</field>
+            <field name="factor_type">error_history</field>
+            <field name="weight">0.25</field>
+            <field name="description">Augmente le risque si l'utilisateur a fait des erreurs récentes (30 derniers jours).</field>
+        </record>
+
+        <!-- 5. Workload -->
+        <record id="rule_workload" model="error.probability.rule">
+            <field name="name">Charge de travail</field>
+            <field name="sequence">50</field>
+            <field name="active">True</field>
+            <field name="factor_type">workload</field>
+            <field name="weight">0.12</field>
+            <field name="description">Détecte la surcharge. Plus de 20 actions/heure = surchargé (80%), 5 ou moins = normal (0%).</field>
+        </record>
+
+        <!-- 6. Time Since Break -->
+        <record id="rule_time_since_break" model="error.probability.rule">
+            <field name="name">Temps sans pause</field>
+            <field name="sequence">60</field>
+            <field name="active">True</field>
+            <field name="factor_type">time_since_break</field>
+            <field name="weight">0.10</field>
+            <field name="description">Détecte la fatigue cognitive. Plus de 4h sans pause = 70%, moins de 2h = 0%.</field>
+        </record>
+
+        <!-- 7. Repetition -->
+        <record id="rule_repetition" model="error.probability.rule">
+            <field name="name">Répétition d'action</field>
+            <field name="sequence">70</field>
+            <field name="active">True</field>
+            <field name="factor_type">repetition</field>
+            <field name="weight">0.10</field>
+            <field name="description">Détecte le "pilote automatique". Plus de 10 fois la même action/h = 60% de risque.</field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Sequence for executions -->
+        <record id="seq_error_probability_execution" model="ir.sequence">
+            <field name="name">Exécution Probabilité Erreur</field>
+            <field name="code">error.probability.execution</field>
+            <field name="prefix">EXC/%(year)s/</field>
+            <field name="padding">4</field>
+        </record>
+
+        <!-- 1. Delete Record -->
+        <record id="action_delete_record" model="error.probability.action">
+            <field name="name">Suppression d'enregistrement</field>
+            <field name="code">delete_record</field>
+            <field name="description">Suppression de données importantes. Action irréversible à haut risque.</field>
+            <field name="active">True</field>
+            <field name="base_complexity">0.6</field>
+            <field name="requires_validation">True</field>
+            <field name="risk_threshold">0.65</field>
+            <field name="blocking_threshold">0.85</field>
+        </record>
+
+        <!-- 2. Validate Payment -->
+        <record id="action_validate_payment" model="error.probability.action">
+            <field name="name">Validation de paiement</field>
+            <field name="code">validate_payment</field>
+            <field name="description">Validation d'un paiement financier. Impact financier direct, seuils plus bas.</field>
+            <field name="active">True</field>
+            <field name="base_complexity">0.7</field>
+            <field name="requires_validation">True</field>
+            <field name="risk_threshold">0.60</field>
+            <field name="blocking_threshold">0.80</field>
+        </record>
+
+        <!-- 3. Change User Permissions -->
+        <record id="action_change_permission" model="error.probability.action">
+            <field name="name">Changement de droits utilisateur</field>
+            <field name="code">change_permission</field>
+            <field name="description">Modification des droits d'accès. Réversible, seuils plus élevés.</field>
+            <field name="active">True</field>
+            <field name="base_complexity">0.5</field>
+            <field name="requires_validation">True</field>
+            <field name="risk_threshold">0.70</field>
+            <field name="blocking_threshold">0.90</field>
+        </record>
+
+    </data>
+</odoo>

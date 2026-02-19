@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- List View -->
+    <record id="view_error_probability_action_list" model="ir.ui.view">
+        <field name="name">error.probability.action.list</field>
+        <field name="model">error.probability.action</field>
+        <field name="arch" type="xml">
+            <tree string="Actions" decoration-danger="error_rate > 20">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="base_complexity" widget="percentage"/>
+                <field name="risk_threshold" widget="percentage"/>
+                <field name="blocking_threshold" widget="percentage"/>
+                <field name="requires_validation"/>
+                <field name="execution_count"/>
+                <field name="error_count"/>
+                <field name="error_rate" widget="percentage"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_error_probability_action_form" model="ir.ui.view">
+        <field name="name">error.probability.action.form</field>
+        <field name="model">error.probability.action</field>
+        <field name="arch" type="xml">
+            <form string="Action">
+                <header>
+                    <field name="active" widget="boolean_toggle"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Nom de l'action"/></h1>
+                        <h3><field name="code" placeholder="Code unique (ex: delete_record)"/></h3>
+                    </div>
+                    <group>
+                        <group string="Configuration du risque">
+                            <field name="base_complexity" widget="percentage"/>
+                            <field name="requires_validation"/>
+                            <field name="risk_threshold" widget="percentage"/>
+                            <field name="blocking_threshold" widget="percentage"/>
+                        </group>
+                        <group string="Statistiques">
+                            <field name="execution_count"/>
+                            <field name="error_count"/>
+                            <field name="error_rate" widget="percentage"/>
+                        </group>
+                    </group>
+                    <group string="Description">
+                        <field name="description" nolabel="1"/>
+                    </group>
+                    <group string="Utilisateurs autorisés">
+                        <field name="user_ids" nolabel="1" widget="many2many_tags"/>
+                    </group>
+                    <notebook>
+                        <page string="Historique des exécutions">
+                            <field name="execution_ids" readonly="1">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="user_id"/>
+                                    <field name="execution_date"/>
+                                    <field name="total_score"/>
+                                    <field name="decision"/>
+                                    <field name="state"/>
+                                    <field name="outcome"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_error_probability_action" model="ir.actions.act_window">
+        <field name="name">Actions à risque</field>
+        <field name="res_model">error.probability.action</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

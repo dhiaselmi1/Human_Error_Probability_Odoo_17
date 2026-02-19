@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_validation_code_wizard_form" model="ir.ui.view">
+        <field name="name">validation.code.wizard.form</field>
+        <field name="model">validation.code.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Validation par code secret">
+                <div class="alert alert-warning" role="alert">
+                    <strong>⚠️ Cette action nécessite une validation.</strong><br/>
+                    Un administrateur ou manager doit entrer son code secret pour autoriser cette action.
+                </div>
+                <group>
+                    <field name="execution_id" readonly="1"/>
+                    <field name="validator_user_id"
+                           domain="[('role', 'in', ['admin', 'manager'])]"
+                           required="1"/>
+                    <field name="secret_code" password="True" required="1"
+                           placeholder="Code secret du validateur"/>
+                </group>
+                <footer>
+                    <button name="action_validate"
+                            string="✅ Valider"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="Annuler" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

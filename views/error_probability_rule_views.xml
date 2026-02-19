@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- List View -->
+    <record id="view_error_probability_rule_list" model="ir.ui.view">
+        <field name="name">error.probability.rule.list</field>
+        <field name="model">error.probability.rule</field>
+        <field name="arch" type="xml">
+            <tree string="Règles" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="factor_type"/>
+                <field name="weight"/>
+                <field name="active"/>
+                <field name="description"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_error_probability_rule_form" model="ir.ui.view">
+        <field name="name">error.probability.rule.form</field>
+        <field name="model">error.probability.rule</field>
+        <field name="arch" type="xml">
+            <form string="Règle">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Nom de la règle"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="factor_type"/>
+                            <field name="weight"/>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="description"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info" role="alert">
+                        <strong>Note :</strong> Le poids total de toutes les règles actives doit idéalement être égal à 1.0 pour que le score soit cohérent.
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_error_probability_rule" model="ir.actions.act_window">
+        <field name="name">Règles de risque</field>
+        <field name="res_model">error.probability.rule</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

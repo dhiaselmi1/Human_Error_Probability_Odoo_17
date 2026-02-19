@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- List View -->
+    <record id="view_error_probability_execution_list" model="ir.ui.view">
+        <field name="name">error.probability.execution.list</field>
+        <field name="model">error.probability.execution</field>
+        <field name="arch" type="xml">
+            <tree string="Exécutions"
+                  decoration-success="decision == 'allowed'"
+                  decoration-warning="decision == 'validation_required'"
+                  decoration-danger="decision == 'blocked'">
+                <field name="name"/>
+                <field name="user_id"/>
+                <field name="action_id"/>
+                <field name="execution_date"/>
+                <field name="total_score"/>
+                <field name="decision"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'executed'"
+                       decoration-warning="state == 'pending_validation'"
+                       decoration-danger="state in ('blocked', 'error')"
+                       decoration-info="state in ('draft', 'validated')"/>
+                <field name="outcome"/>
+                <field name="validated_by"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_error_probability_execution_form" model="ir.ui.view">
+        <field name="name">error.probability.execution.form</field>
+        <field name="model">error.probability.execution</field>
+        <field name="arch" type="xml">
+            <form string="Exécution">
+                <header>
+                    <button name="action_open_validation_wizard"
+                            string="🔐 Valider avec code secret"
+                            type="object"
+                            class="btn-warning"
+                            invisible="state != 'pending_validation'"/>
+                    <button name="action_mark_as_executed"
+                            string="✅ Marquer comme Exécuté"
+                            type="object"
+                            class="btn-success"
+                            invisible="state not in ('validated', 'allowed')"/>
+                    <button name="action_mark_as_error"
+                            string="❌ Signaler une erreur"
+                            type="object"
+                            class="btn-danger"
+                            invisible="state not in ('executed', 'validated')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,pending_validation,validated,executed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+
+                    <!-- Decision Banner -->
+                    <div class="alert alert-success" role="alert"
+                         invisible="decision != 'allowed'">
+                        <strong>✅ ACTION AUTORISÉE</strong> — Score: <field name="total_score" readonly="1"/>%
+                    </div>
+                    <div class="alert alert-warning" role="alert"
+                         invisible="decision != 'validation_required'">
+                        <strong>⚠️ VALIDATION REQUISE</strong> — Score: <field name="total_score" readonly="1"/>%
+                        — Un administrateur doit valider cette action avec son code secret.
+                    </div>
+                    <div class="alert alert-danger" role="alert"
+                         invisible="decision != 'blocked'">
+                        <strong>❌ ACTION BLOQUÉE</strong> — Score: <field name="total_score" readonly="1"/>%
+                        — Le risque est trop élevé pour permettre cette action.
+                    </div>
+
+                    <group>
+                        <group string="Informations générales">
+                            <field name="user_id"/>
+                            <field name="action_id"/>
+                            <field name="execution_date" readonly="1"/>
+                            <field name="description"/>
+                        </group>
+                        <group string="Contexte (auto-calculé)">
+                            <field name="hour" readonly="1"/>
+                            <field name="weekday" readonly="1"/>
+                            <field name="actions_last_hour" readonly="1"/>
+                            <field name="minutes_since_break"/>
+                            <field name="same_action_count" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <group string="Résultat">
+                        <group>
+                            <field name="decision" readonly="1"/>
+                            <field name="outcome"/>
+                        </group>
+                        <group>
+                            <field name="validated_by" readonly="1"/>
+                            <field name="validation_date" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="📊 Détail du score">
+                            <group>
+                                <group string="Scores par facteur">
+                                    <field name="base_complexity" readonly="1" widget="percentage"/>
+                                    <field name="score_time_of_day" readonly="1"/>
+                                    <field name="score_day_of_week" readonly="1"/>
+                                    <field name="score_user_experience" readonly="1"/>
+                                    <field name="score_error_history" readonly="1"/>
+                                    <field name="score_workload" readonly="1"/>
+                                    <field name="score_time_since_break" readonly="1"/>
+                                    <field name="score_repetition" readonly="1"/>
+                                </group>
+                                <group string="Score final">
+                                    <field name="total_score" readonly="1"/>
+                                </group>
+                            </group>
+                            <group string="Détail complet du calcul">
+                                <field name="score_breakdown" readonly="1" nolabel="1" widget="text"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_error_probability_execution_search" model="ir.ui.view">
+        <field name="name">error.probability.execution.search</field>
+        <field name="model">error.probability.execution</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="user_id"/>
+                <field name="action_id"/>
+                <filter name="allowed" string="✅ Autorisés" domain="[('decision','=','allowed')]"/>
+                <filter name="validation_required" string="⚠️ Validation requise" domain="[('decision','=','validation_required')]"/>
+                <filter name="blocked" string="❌ Bloqués" domain="[('decision','=','blocked')]"/>
+                <separator/>
+                <filter name="pending" string="En attente" domain="[('state','=','pending_validation')]"/>
+                <filter name="errors" string="Erreurs" domain="[('outcome','=','error')]"/>
+                <group expand="0" string="Grouper par">
+                    <filter name="group_user" string="Utilisateur" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_action" string="Action" context="{'group_by': 'action_id'}"/>
+                    <filter name="group_decision" string="Décision" context="{'group_by': 'decision'}"/>
+                    <filter name="group_date" string="Date" context="{'group_by': 'execution_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_error_probability_execution" model="ir.actions.act_window">
+        <field name="name">Exécutions</field>
+        <field name="res_model">error.probability.execution</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_error_probability_execution_search"/>
+    </record>
+
+    <!-- Action for pending validations -->
+    <record id="action_error_probability_execution_pending" model="ir.actions.act_window">
+        <field name="name">⚠️ En attente de validation</field>
+        <field name="res_model">error.probability.execution</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state', '=', 'pending_validation')]</field>
+        <field name="search_view_id" ref="view_error_probability_execution_search"/>
+    </record>
+
+</odoo>

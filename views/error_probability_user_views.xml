@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_error_probability_user_list" model="ir.ui.view">
+        <field name="name">error.probability.user.list</field>
+        <field name="model">error.probability.user</field>
+        <field name="arch" type="xml">
+            <tree string="Utilisateurs"
+                  decoration-info="role=='admin'"
+                  decoration-warning="role=='manager'">
+                <field name="name"/>
+                <field name="user_id"/>
+                <field name="role"/>
+                <field name="has_secret_code"/>
+                <field name="total_executions"/>
+                <field name="total_successes"/>
+                <field name="total_errors"/>
+                <field name="success_rate" widget="percentage"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_error_probability_user_form" model="ir.ui.view">
+        <field name="name">error.probability.user.form</field>
+        <field name="model">error.probability.user</field>
+        <field name="arch" type="xml">
+            <form string="Utilisateur">
+                <header>
+                    <field name="active" widget="boolean_toggle"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Nom complet"/></h1>
+                    </div>
+                    <group>
+                        <group string="Informations générales">
+                            <field name="user_id"/>
+                            <field name="role"/>
+                        </group>
+                        <group string="Statistiques">
+                            <field name="total_executions"/>
+                            <field name="total_successes"/>
+                            <field name="total_errors"/>
+                            <field name="success_rate" widget="percentage"/>
+                        </group>
+                    </group>
+
+                    <group string="🔐 Code Secret de Validation">
+                        <div class="alert alert-success" role="alert"
+                             invisible="not has_secret_code">
+                            <strong>✅ Code secret défini.</strong>
+                            Pour le changer, saisissez un nouveau code ci-dessous et cliquez sur "Enregistrer le code".
+                        </div>
+                        <div class="alert alert-warning" role="alert"
+                             invisible="has_secret_code">
+                            <strong>⚠️ Aucun code secret défini.</strong>
+                            Cet utilisateur ne pourra pas valider les actions risquées.
+                        </div>
+
+                        <field name="secret_code"
+                               password="True"
+                               placeholder="Saisissez un code secret..."/>
+
+                        <div>
+                            <button name="action_set_secret_code"
+                                    string="💾 Enregistrer le code"
+                                    type="object"
+                                    class="btn-primary"/>
+                            <button name="action_reset_secret_code"
+                                    string="🔄 Réinitialiser"
+                                    type="object"
+                                    class="btn-secondary ms-2"
+                                    invisible="not has_secret_code"
+                                    confirm="Êtes-vous sûr de vouloir supprimer le code secret ?"/>
+                        </div>
+                    </group>
+
+                    <notebook>
+                        <page string="Historique des exécutions">
+                            <field name="execution_ids" readonly="1">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="action_id"/>
+                                    <field name="execution_date"/>
+                                    <field name="total_score"/>
+                                    <field name="decision"/>
+                                    <field name="state"/>
+                                    <field name="outcome"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_error_probability_user" model="ir.actions.act_window">
+        <field name="name">Utilisateurs</field>
+        <field name="res_model">error.probability.user</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

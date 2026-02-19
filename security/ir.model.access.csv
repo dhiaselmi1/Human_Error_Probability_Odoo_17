@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_error_probability_rule_user,error.probability.rule user,model_error_probability_rule,base.group_user,1,0,0,0
+access_error_probability_rule_manager,error.probability.rule manager,model_error_probability_rule,base.group_system,1,1,1,1
+access_error_probability_action_user,error.probability.action user,model_error_probability_action,base.group_user,1,0,0,0
+access_error_probability_action_manager,error.probability.action manager,model_error_probability_action,base.group_system,1,1,1,1
+access_error_probability_execution_user,error.probability.execution user,model_error_probability_execution,base.group_user,1,1,1,0
+access_error_probability_execution_manager,error.probability.execution manager,model_error_probability_execution,base.group_system,1,1,1,1
+access_error_probability_user_user,error.probability.user user,model_error_probability_user,base.group_user,1,0,0,0
+access_error_probability_user_manager,error.probability.user manager,model_error_probability_user,base.group_system,1,1,1,1
+access_validation_code_wizard,validation.code.wizard,model_validation_code_wizard,base.group_user,1,1,1,1

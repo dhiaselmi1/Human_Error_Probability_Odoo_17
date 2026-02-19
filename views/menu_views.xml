@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Root Menu -->
+    <menuitem id="menu_error_probability_root"
+              name="🛡️ Prévention des Erreurs"
+              sequence="90"/>
+
+    <!-- Main Sections -->
+    <menuitem id="menu_error_probability_executions"
+              name="Exécutions"
+              parent="menu_error_probability_root"
+              sequence="10"/>
+
+    <menuitem id="menu_error_probability_config"
+              name="Configuration"
+              parent="menu_error_probability_root"
+              sequence="20"/>
+
+    <!-- Execution Items -->
+    <menuitem id="menu_error_probability_execution_all"
+              name="Toutes les exécutions"
+              parent="menu_error_probability_executions"
+              action="action_error_probability_execution"
+              sequence="10"/>
+
+    <menuitem id="menu_error_probability_execution_pending"
+              name="⚠️ En attente de validation"
+              parent="menu_error_probability_executions"
+              action="action_error_probability_execution_pending"
+              sequence="20"/>
+
+    <!-- Config Items -->
+    <menuitem id="menu_error_probability_users"
+              name="Utilisateurs"
+              parent="menu_error_probability_config"
+              action="action_error_probability_user"
+              sequence="10"/>
+
+    <menuitem id="menu_error_probability_actions"
+              name="Actions à risque"
+              parent="menu_error_probability_config"
+              action="action_error_probability_action"
+              sequence="20"/>
+
+    <menuitem id="menu_error_probability_rules"
+              name="Règles de risque"
+              parent="menu_error_probability_config"
+              action="action_error_probability_rule"
+              sequence="30"/>
+
+</odoo>
