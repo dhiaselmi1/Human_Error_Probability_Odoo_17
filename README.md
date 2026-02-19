@@ -240,11 +240,7 @@ Ce projet est sous licence **LGPL-3.0**.
 
 ---
 
-## 👤 Auteur
 
-Développé dans le cadre d'un projet de prévention des erreurs humaines en environnement ERP.
-
----
 
 ## 🤝 Contribution
 
